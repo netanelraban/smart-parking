@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Parking Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js" defer></script>
+</head>
+<body>
+    <header>
+        <h1>Smart Parking</h1>
+        <p>Parking Management Dashboard</p>
+    </header>
+
+    <main>
+        <section class="stats">
+            <div class="card">
+                <h3>Vehicles Inside</h3>
+                <p id="vehicle-count">0</p>
+            </div>
+
+            <div class="card">
+                <h3>Available Spaces</h3>
+                <p id="available-spaces">20</p>
+            </div>
+
+            <div class="card">
+                <h3>Parking Capacity</h3>
+                <p id="capacity">20</p>
+            </div>
+        </section>
+
+        <div id="parking-alert" class="alert hidden">
+            Parking is FULL!
+        </div>
+
+        <section class="vehicles-section">
+            <div class="section-header">
+                <h2>Vehicles Currently Inside</h2>
+                <span id="connection-status">Connecting...</span>
+            </div>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>License Plate</th>
+                        <th>Entry Time</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="vehicles-table">
+                    <tr>
+                        <td colspan="4">Waiting for data...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+    </main>
+</body>
+</html>
