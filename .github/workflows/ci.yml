@@ -1,0 +1,27 @@
+name: Smart Parking CI
+
+on:
+  push:
+    branches:
+      - main
+
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  docker-build:
+    name: Build Docker Images
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Build API Image
+        run: |
+          docker build -t smart-parking-api ./api
+
+      - name: Build Web Image
+        run: |
+          docker build -t smart-parking-web ./web

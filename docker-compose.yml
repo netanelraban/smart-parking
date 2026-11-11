@@ -1,4 +1,6 @@
+
 services:
+
   redis:
     image: redis:7-alpine
     container_name: smart-parking-redis
@@ -6,7 +8,34 @@ services:
     command: redis-server --appendonly yes
     volumes:
       - redis_data:/data
+    networks:
+      - parking-network
+
+  api:
+    build: ./api
+    container_name: smart-parking-api
+    restart: unless-stopped
+    environment:
+      REDIS_URL: redis://redis:6379
+    depends_on:
+      - redis
+    networks:
+      - parking-network
+
+  web:
+    build: ./web
+    container_name: smart-parking-web
+    restart: unless-stopped
     ports:
-      - "6379:6379"
+      - "8080:80"
+    depends_on:
+      - api
+    networks:
+      - parking-network
+
 volumes:
   redis_data:
+
+networks:
+  parking-network:
+    driver: bridge
