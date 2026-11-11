@@ -8,6 +8,22 @@ const vehiclesTable = document.getElementById("vehicles-table");
 const parkingAlert = document.getElementById("parking-alert");
 const connectionStatus = document.getElementById("connection-status");
 
+let previousVehicles = null;
+let specialEventTimeout = null;
+
+const specialEvent = document.getElementById("special-event");
+
+function showSpecialEvent() {
+
+    specialEvent.classList.remove("hidden");
+
+    clearTimeout(specialEventTimeout);
+
+    specialEventTimeout = setTimeout(() => {
+        specialEvent.classList.add("hidden");
+    }, 10000);
+}
+
 capacityElement.textContent = CAPACITY;
 
 async function loadVehicles() {
@@ -19,6 +35,24 @@ async function loadVehicles() {
         }
 
         const data = await response.json();
+
+                // Check for newly arrived special vehicle
+        const currentPlates = data.vehicles.map(vehicle =>
+            vehicle.plate.trim()
+        );
+
+        if (previousVehicles !== null) {
+
+            const newVehicles = currentPlates.filter(
+                plate => !previousVehicles.includes(plate)
+            );
+
+            if (newVehicles.includes("6767")) {
+                showSpecialEvent();
+            }
+        }
+
+        previousVehicles = currentPlates;
 
         updateDashboard(data.vehicles);
 
