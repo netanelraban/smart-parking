@@ -25,3 +25,4 @@ jobs:
       - name: Build Web Image
         run: |
           docker build -t smart-parking-web ./web
+        
